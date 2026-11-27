@@ -21,12 +21,21 @@
 
 [CmdletBinding()]
 param(
-    [Parameter(Position = 0, Mandatory = $false)]
+    [Parameter(Position = 0, Mandatory = $false, ValueFromPipeline = $true)]
     [string]$Url,
 
     [Parameter(Mandatory = $false)]
     [switch]$Download
 )
+
+# Check if URL was passed via $args or parent scope if parameter is empty
+if ([string]::IsNullOrWhiteSpace($Url)) {
+    if ($args.Count -gt 0 -and -not [string]::IsNullOrWhiteSpace($args[0])) {
+        $Url = $args[0]
+    } elseif ($env:SKETCHUP_URL) {
+        $Url = $env:SKETCHUP_URL
+    }
+}
 
 # Prompt for URL if not provided
 if ([string]::IsNullOrWhiteSpace($Url)) {
@@ -45,13 +54,20 @@ if ([string]::IsNullOrWhiteSpace($Url)) {
 # Trim whitespace and quotes
 $Url = $Url.Trim().Trim('"').Trim("'")
 
-# Extract 36-character UUID
-$uuidPattern = '([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})'
+# Extract Model ID (supports 36-char hyphenated UUIDs, 32-char legacy hex IDs, or URL slugs)
+$uuidPattern = '(?i)\b([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\b'
+$hex32Pattern = '(?i)\b([0-9a-f]{32})\b'
+$urlSlugPattern = '(?i)(?:WarehouseModelId=|/model/|/entities/)([a-zA-Z0-9_-]+)'
+
 if ($Url -match $uuidPattern) {
     $modelId = $Matches[1].ToLower()
+} elseif ($Url -match $hex32Pattern) {
+    $modelId = $Matches[1].ToLower()
+} elseif ($Url -match $urlSlugPattern) {
+    $modelId = $Matches[1].ToLower()
 } else {
-    Write-Host "`n[ERROR] Could not extract a valid Model UUID from input: '$Url'" -ForegroundColor Red
-    Write-Host "Expected a 3D Warehouse URL or UUID format (e.g., 16965783-d6e1-4abf-b2d6-ef87f1b25747)" -ForegroundColor Yellow
+    Write-Host "`n[ERROR] Could not extract a valid Model ID from input: '$Url'" -ForegroundColor Red
+    Write-Host "Expected a 3D Warehouse URL or Model ID (e.g., 16965783-d6e1-4abf-b2d6-ef87f1b25747 or 13993e0709898906a19799a9cde9e06f)" -ForegroundColor Yellow
     exit 1
 }
 

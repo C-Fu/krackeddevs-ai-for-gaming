@@ -90,9 +90,10 @@ irm https://raw.githubusercontent.com/C-Fu/krackeddevs-ai-for-gaming/main/sketch
 | Jenis URL | Contoh URL |
 | :--- | :--- |
 | **URL Pelayar SketchUp (Viewer)** | `https://app.sketchup.com/viewer/3dw?WarehouseModelId=16965783-d6e1-4abf-b2d6-ef87f1b25747` |
-| **Halaman 3D Warehouse bersama Slug** | `https://3dwarehouse.sketchup.com/model/16965783-d6e1-4abf-b2d6-ef87f1b25747/Ombak-KLCC` |
-| **Halaman 3D Warehouse (ID sahaja)** | `https://3dwarehouse.sketchup.com/model/16965783-d6e1-4abf-b2d6-ef87f1b25747` |
-| **Model UUID Sahaja** | `16965783-d6e1-4abf-b2d6-ef87f1b25747` |
+| **3D Warehouse (Format UUID)** | `https://3dwarehouse.sketchup.com/model/16965783-d6e1-4abf-b2d6-ef87f1b25747/Ombak-KLCC` |
+| **3D Warehouse (Format Heks 32-aksara)** | `https://3dwarehouse.sketchup.com/model/13993e0709898906a19799a9cde9e06f/Weather-Station` |
+| **Halaman 3D Warehouse (ID sahaja)** | `https://3dwarehouse.sketchup.com/model/13993e0709898906a19799a9cde9e06f` |
+| **Model UUID / Heks Sahaja** | `16965783-d6e1-4abf-b2d6-ef87f1b25747` atau `13993e0709898906a19799a9cde9e06f` |
 
 ### Format Model 3D yang Tersedia
 

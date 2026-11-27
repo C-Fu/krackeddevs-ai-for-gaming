@@ -53,13 +53,17 @@ fi
 # Trim whitespace
 INPUT_URL=$(echo "$INPUT_URL" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
 
-# Extract 36-character UUID
-MODEL_ID=$(printf '%s' "$INPUT_URL" | grep -oEi '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' | head -n 1 | tr '[:upper:]' '[:lower:]' || true)
+# Extract Model ID (supports 36-char hyphenated UUIDs, 32-char legacy hex IDs, or URL slugs)
+MODEL_ID=$(printf '%s' "$INPUT_URL" | grep -oEi '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[0-9a-f]{32}' | head -n 1 | tr '[:upper:]' '[:lower:]' || true)
+
+if [ -z "$MODEL_ID" ]; then
+    MODEL_ID=$(printf '%s' "$INPUT_URL" | sed -E -n 's/.*(WarehouseModelId=|\/model\/|\/entities\/)([a-zA-Z0-9_-]+).*/\2/p' | head -n 1 || true)
+fi
 
 if [ -z "$MODEL_ID" ]; then
     echo ""
-    echo -e "\033[1;31m[ERROR] Could not extract a valid 36-character UUID from input:\033[0m '$INPUT_URL'"
-    echo "Expected a 3D Warehouse URL or Model UUID (e.g., 16965783-d6e1-4abf-b2d6-ef87f1b25747)"
+    echo -e "\033[1;31m[ERROR] Could not extract a valid Model ID from input:\033[0m '$INPUT_URL'"
+    echo "Expected a 3D Warehouse URL or Model ID (e.g., 16965783-d6e1-4abf-b2d6-ef87f1b25747 or 13993e0709898906a19799a9cde9e06f)"
     exit 1
 fi
 

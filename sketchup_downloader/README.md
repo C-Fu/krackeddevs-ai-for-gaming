@@ -92,9 +92,10 @@ All of the following formats are accepted interchangeably:
 | URL Type | Example URL |
 | :--- | :--- |
 | **SketchUp Viewer URL** | `https://app.sketchup.com/viewer/3dw?WarehouseModelId=16965783-d6e1-4abf-b2d6-ef87f1b25747` |
-| **3D Warehouse Page with Slug** | `https://3dwarehouse.sketchup.com/model/16965783-d6e1-4abf-b2d6-ef87f1b25747/Ombak-KLCC` |
-| **3D Warehouse Page (ID only)** | `https://3dwarehouse.sketchup.com/model/16965783-d6e1-4abf-b2d6-ef87f1b25747` |
-| **Bare Model UUID** | `16965783-d6e1-4abf-b2d6-ef87f1b25747` |
+| **3D Warehouse (UUID format)** | `https://3dwarehouse.sketchup.com/model/16965783-d6e1-4abf-b2d6-ef87f1b25747/Ombak-KLCC` |
+| **3D Warehouse (32-char Hex format)** | `https://3dwarehouse.sketchup.com/model/13993e0709898906a19799a9cde9e06f/Weather-Station` |
+| **3D Warehouse Page (ID only)** | `https://3dwarehouse.sketchup.com/model/13993e0709898906a19799a9cde9e06f` |
+| **Bare Model UUID / Hex ID** | `16965783-d6e1-4abf-b2d6-ef87f1b25747` or `13993e0709898906a19799a9cde9e06f` |
 
 ### Available 3D Formats
 
